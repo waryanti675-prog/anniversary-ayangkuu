@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Anniversary</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 30px;
+      color: #333;
+      overflow-x: hidden;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      max-width: 600px;
+      margin: auto;
+      position: relative;
+      z-index: 10;
+    }
+    h1 {
+      color: #e75480;
+      font-size: 2.5em;
+    }
+    .message {
+      margin: 20px 0;
+      font-size: 1.2em;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+    input[type="file"] {
+      margin-top: 15px;
+    }
+    textarea {
+      width: 90%;
+      height: 80px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 1em;
+    }
+    button {
+      background: #e75480;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #c13b62;
+    }
+    .music-control {
+      margin-top: 20px;
+    }
+
+    /* Hati jatuh */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: #e75480;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💖 Happy Anniversary 💖</h1>
+    <div class="message" id="anniversaryMessage">
+      aloooo sayangkuuu, ternyataaa kita dahh banyak hal yang dilalui yaaaaa. Happy anniversary yaaaa cayangkuuuu,  kitaaa hadapii bersama-sama sampaii di masa depan hidup berasamaaa, tetep sabarr maaf kalau aku suka nyebelin, belum ada waktu buat kamu, belum bisa ngasih apaa apaa. lovee you sayangku, sehat sehat yaaaa".  
+    </div>
+    
+    <img id="previewImage" src="" alt="Foto Kenangan">
+    
+    <div>
+      <textarea id="editMessage">Selamat anniversary sayangku! Terima kasih sudah selalu ada.</textarea><br>
+      <button onclick="updateMessage()">Update Pesan</button><br>
+      <input type="file" accept="image/*" onchange="previewFile()">
+    </div>
+
+    <!-- Musik -->
+    <div class="music-control">
+      <audio id="bgMusic" autoplay loop>
+        <source src="your-music.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+      </audio>
+      <br>
+      <button onclick="toggleMusic()">🎵 Play/Pause Musik</button>
+    </div>
+  </div>
+
+  <script>
+    function updateMessage() {
+      const newMessage = document.getElementById("editMessage").value;
+      document.getElementById("anniversaryMessage").innerText = newMessage;
+    }
+
+    function previewFile() {
+      const preview = document.getElementById('previewImage');
+      const file = document.querySelector('input[type=file]').files[0];
+      const reader = new FileReader();
+
+      reader.addEventListener("load", function () {
+        preview.src = reader.result;
+      }, false);
+
+      if (file) {
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById("bgMusic");
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    // Efek hati jatuh
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s"; // 3-6 detik
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500); // tiap 0,5 detik muncul hati
+  </script>
+</body>
+</html>
